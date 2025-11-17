@@ -105,20 +105,4 @@ Aplikasi ini mencakup semua fungsionalitas yang diminta dalam soal, yaitu:
 8.  **Buka Aplikasi:**
     Akses `http://127.0.0.1:8000` di browser Anda.
 
-## 💡 Sorotan Implementasi & Kualitas Kode
-
-Untuk memenuhi kriteria penilaian (kualitas kode, efisiensi, struktur database), beberapa pendekatan spesifik telah diambil:
-
-1.  **Form Request Class (`app/Http/Requests/StorePetRequest.php`)**
-    -   **Tujuan**: Memisahkan logika validasi yang kompleks dari Controller.
-    -   **Implementasi**: Metode `prepareForValidation()` digunakan untuk melakukan parsing dan cleaning data **sebelum** rules validasi dijalankan. Ini menjaga Controller tetap bersih (`clean code`) dan membuat logika validasi terpusat serta mudah diuji.
-
-2.  **Model Events (`app/Models/Pet.php`)**
-    -   **Tujuan**: Mengotomatiskan pembuatan kode registrasi unik.
-    -   **Implementasi**: Event `creating` pada model `Pet` digunakan untuk menghasilkan kode registrasi. Pendekatan ini memastikan logika bisnis terikat langsung pada modelnya, sesuai dengan prinsip *fat models, skinny controllers*.
-
-3.  **Eloquent & Eager Loading**
-    -   **Tujuan**: Mengelola relasi database secara efisien.
-    -   **Implementasi**: Relasi Eloquent (`hasMany`, `belongsTo`) digunakan secara konsisten. Pada halaman daftar, *eager loading* (contoh: `Checkup::with(['pet.owner', 'treatment'])`) diterapkan untuk mencegah masalah performa N+1 query, yang menunjukkan fokus pada **efisiensi**.
-
 ---
